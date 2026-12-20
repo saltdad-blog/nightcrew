@@ -11,9 +11,11 @@ The run itself must fit before the deadline, and the demo + form + push come aft
 | **Mon 12-21, 08:00–09:00** | 14:00–15:00 | Recommended. Leaves two days for the demo, form, and a second attempt if something breaks. |
 | Tue 12-22, 09:00 | 15:00 | Fine. |
 | Wed 12-23, 09:00 | 15:00 | Last comfortable window. |
-| Wed 12-23, 20:30 | **02:30 Thu** | Absolute latest safe start (29 min buffer). Do not start later. |
+| Wed 12-23, 19:30 | **01:30 Thu** | Absolute latest safe start: 2 h before the 03:29 deadline, enough to record the last part of the demo, upload, and submit. Do not start later. |
 
 A run that ends after 03:29 KST does not count, even if it ran six hours.
+
+What the 6 h log will look like: the fixture has 8 planted findings. Pass 1–2 fix what the deterministic recipes cover and hand the `flag-drift` item to Tirion; the rest are recorded as **needs you** in Omega memory. Passes 4–12 re-scan, make the two small model calls (Triage + Chronicler), apply nothing new, and keep the 60 s heartbeat going. The pass-by-pass table says so plainly — quiet passes are the point of memory, not a stalled process.
 
 ## 0. Preflight (do this before the window)
 

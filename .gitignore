@@ -6,3 +6,7 @@ coverage/
 .env
 *.tmp
 .DS_Store
+
+# internal working documents — keep them out of the public submission repo
+SUBMISSION_CHECKLIST.md
+docs/MARKET_GATE_10PT.md

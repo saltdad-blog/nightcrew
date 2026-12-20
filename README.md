@@ -2,6 +2,8 @@
 
 **An overnight crew that fixes the quiet rot in a repository — docs that lie about `npm run` scripts, anchors that point at deleted headings, README flags the code never implemented — and survives `kill -9` without losing a single edit.**
 
+`npm run 3am` is the 5-second proof: a real `SIGKILL` lands mid-edit, a new process resumes from the Omega checkpoint, and the drill's last line is `RESULT: killed mid-step, restarted, 0 work lost, 0 duplicate edits.` (13/13 checks read from files on disk). Node 22.19+ and git only — no accounts, no network, no API keys.
+
 I keep repos where the docs and the code drift apart a little every week. Nobody reads 40 pages of docs before a release, so the rot only shows up when someone follows the README and nothing works. I wanted something that could work that list at 3 a.m. while I sleep, leave a one-page report and a local branch by morning, and not be a pile of made-up logs.
 
 Nightcrew is that. It runs an [Omega](https://github.com/future-agi/omega) workflow on a copy of a repo: deterministic scanners find the rot, one LLM agent (Triage) ranks it and decides what is safe to touch, deterministic fixers and [Tirion](https://tirioncode.com) make the edits, a gatekeeper runs the target repo's tests and the SonarQube Cloud quality gate, and a second LLM agent (Chronicler) writes the short note. Nothing gets pushed or merged. You wake up to `morning-report.md`, a self-contained `dashboard.html`, and a patch.
@@ -224,7 +226,7 @@ It checks the JSONL span, that the shift completed, pass and heartbeat counts, t
 ## Tests
 
 ```bash
-npm test              # 57 tests, node:test, ~50 s
+npm test              # 57 tests, node:test, ~25 s
 npm run test:coverage # writes coverage/lcov.info
 npm run lint          # ESLint 9 + eslint-plugin-sonarjs (no-console, cognitive complexity, etc.)
 ```
@@ -240,20 +242,33 @@ Line coverage of `src/` is 98% (`node --test --experimental-test-coverage`). The
 - It does not run `npm install`; lockfile drift is a needs-you item.
 - Triage is one ranking pass, not a conversation. There is no web UI beyond the static dashboard.
 - The `scripted` provider is a deterministic stand-in for offline runs and tests. It is not an LLM and is labelled as such in every artifact.
-- In this repo's committed sample runs, SonarQube was not connected (no token) and Tirion was not installed in the build container; the reports say so under **Honest notes**. The 6-hour qualifying run is started with both configured — see `SUBMISSION_CHECKLIST.md`.
+- In this repo's committed sample runs, SonarQube was not connected (no token) and Tirion was not installed in the build container; the reports say so under **Honest notes**. The 6-hour qualifying run is started with both configured — see `docs/RUNBOOK_6H.md`.
 
 ---
 
-## Judging map
+## Judging map (official scorecard, checked 2026-12-21 KST)
 
-| Criterion | Where to look |
-| --- | --- |
-| Best Use of Tirion + SonarQube (25) | `src/tirion.js`, `src/sonar.js`, `src/gate.js`, `docs/RUNBOOK_6H.md` (§SonarQube, §Tirion), `tirion/TIRION_LOG.md`; code-drift findings are fixed by Tirion headless (`fail-on-ask`); the gate reads the real SonarQube Cloud gate and blocks when it is not OK; the repo itself passes Sonar way via CI (`sonar-project.properties`, `.github/workflows/ci.yml`) |
-| Best Use of Omega (25) | `src/crew.js` (9-step workflow, 2 agents, 5 tools), `src/checkpoint.js`, `src/memory.js`; Omega checkpoints + file task journal + memory are what make the kill-and-resume real; 6 h shift log with heartbeats |
-| All Tools Together (20) | one pass: scan → **Sonar** read → Triage → recipe/**Tirion** → tests+**Sonar** gate → local branch → report; changes held when Sonar says no |
-| Real-World Problem Solving (20) | `examples/rotting-service` reproduces rot found in real repos; runs on a copy, never pushes, honest needs-you list, patch + local branch a human can review |
-| Video Demo (10) | `docs/DEMO_SCRIPT.md` — 3 minutes, first 20 s is `npm run 3am` |
-| Bonus: Best Morning Report | `morning-report.md` + `dashboard.html`: TL;DR, Do this first, Needs you, Honest notes, Rules of the night, pass-by-pass, log tail |
+Source: `wemakedevs.org/hackathons/nightshift` → *The scorecard*. Finalists are scored out of 100 by Sonar, Future AGI and WeMakeDevs. The highest total wins **Best use of both tools ($1,500)**; Sonar picks **Best use of Tirion ($1,000)** from the Tirion scores; Future AGI picks **Best use of Omega ($1,000)** from the Omega scores. Tie-break: the higher "work together" score wins. Bonuses picked separately by WeMakeDevs: **Best Morning Report** (AirPods 5) and **Best social media post** (Keychron; one post on X *and* LinkedIn, both tagging Sonar, Future AGI and WeMakeDevs, before submissions close). One random participant who stars Omega on GitHub wins an Apple HomeView.
+
+| Official criterion (points) | What the judges look for | Where to find it in this repo | Status |
+| --- | --- | --- | --- |
+| How well you used Tirion and SonarQube (25) — Sonar | Tirion is central to how the project was built; SonarQube issues are found and fixed where you can see it; the quality gate passes on real code, not a nearly empty repo | `src/tirion.js` (headless Tirion, `fail-on-ask`), `src/sonar.js`, `src/gate.js`; build prompts `tirion/prompts/01..03`, `tirion/TIRION_LOG.md`, `runs/tirion/`; repo CI `sonar-project.properties`, `.github/workflows/ci.yml`; 57 tests, ~98% line coverage | ⏳ needs the user: public repo, SonarQube Cloud import + `SONAR_TOKEN`, 3 build sessions, 6 h run |
+| How well you used Omega (25) — Future AGI | clear agent roles that hand work to each other; progress saved so no finished work repeats after a restart; a long unattended run with a readable log | `src/crew.js` (9 supersteps, 2 agents, 5 tools), `src/checkpoint.js`, `src/memory.js`, `src/shift.js`; `npm run 3am` (13 checks from disk); 6 h log verified by `scripts/verify-log.mjs` | ✅ drill committed · ⏳ 6 h run |
+| How well the two tools work together (20) — Sonar + Future AGI | **Good:** built with Tirion, runs on Omega. **Better:** Omega agents also read SonarQube results and act on them. **Best:** every code change goes to Tirion and nothing is merged until SonarQube passes | aiming at **Best**: `apply` hands code changes to Tirion headless; `verify` runs the target tests and reads the SonarQube Cloud gate; `--require-sonar` holds changes while the gate is not OK or unverified; nothing is pushed or merged | ✅ in code · ⏳ live-run proof |
+| Would a real team leave this running? (20) — WeMakeDevs | the chore is a real one, and the work can be trusted | docs-vs-code drift, broken anchors, README flags; runs on a copy, never pushes, needs-you list, local branch + patch, Rules of the night, Honest notes | ✅ fixture + drill · ⏳ 6 h run |
+| Demo video (10) — WeMakeDevs | clear in 3 minutes or less, showing both tools and the pull-the-plug test (page: *"It should show Tirion building your project, your agents at work, and the pull-the-plug test."*) | `docs/DEMO_SCRIPT.md` (2:55; build-session shot + runtime Tirion pass + `npm run 3am` + 6 h log) | ⏳ record after the 6 h run |
+| Bonus: Best Morning Report | clear, useful, honest about what went wrong, fun to read | `morning-report.md` + `dashboard.html`: TL;DR, Do this first, Needs you, Honest notes, Rules of the night, pass-by-pass, log tail | ✅ |
+
+### Qualify gates (checked before any scoring)
+
+| Gate | Our evidence | Status |
+| --- | --- | --- |
+| Public GitHub repo, started during the hackathon (Dec 17–23, 2026) | first commit `4fa7556` 2026-12-20 23:43 KST (inside the window); repository is still local | ⏳ create public repo + push |
+| SonarQube Cloud project link, quality gate passing on `main` | `sonar-project.properties` placeholders; CI runs lint, coverage with lcov, official `SonarSource/sonarqube-scan-action` | ⏳ import + repository secrets |
+| Agents run on Omega, ≥6 h unattended during the hackathon, log in `runs/` | `src/shift.js`, `scripts/run-6h.sh`, `scripts/verify-log.mjs` (9 checks); no qualifying run yet | ⏳ run before 2026-12-24 03:29 KST |
+| Pull-the-plug test | `npm run 3am`: real `SIGKILL` + resume, 13/13 checks from disk | ✅ drill committed |
+| Demo video ≤3:00 showing Tirion building, agents at work, pull-the-plug test | `docs/DEMO_SCRIPT.md` | ⏳ record |
+| Feedback form on Tirion and Omega | `docs/FEEDBACK_NOTES.md` (paste-ready) | ⏳ submit with the form |
 
 ---
 
