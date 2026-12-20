@@ -1,0 +1,37 @@
+{"ts":"2026-12-20T14:42:48.043Z","epochMs":1797777768043,"shiftId":"drill-20261220-144245","type":"pass.started","passId":"drill-20261220-144245","mode":"single","model":"scripted","live":false,"maxFixes":2,"repo":"examples/rotting-service"}
+{"ts":"2026-12-20T14:42:48.048Z","epochMs":1797777768048,"shiftId":"drill-20261220-144245","type":"workflow.started","runId":"workflow_run_b5e4b9fd-e549-4e53-8cc1-1e1bad51c770"}
+{"ts":"2026-12-20T14:42:48.049Z","epochMs":1797777768049,"shiftId":"drill-20261220-144245","type":"step.started","nodeId":"input","nodeKind":"input"}
+{"ts":"2026-12-20T14:42:48.051Z","epochMs":1797777768051,"shiftId":"drill-20261220-144245","type":"step.finished","nodeId":"input","status":"succeeded"}
+{"ts":"2026-12-20T14:42:48.053Z","epochMs":1797777768053,"shiftId":"drill-20261220-144245","type":"checkpoint","phase":"after_superstep","superstep":0,"completed":["input"],"next":["scan"]}
+{"ts":"2026-12-20T14:42:48.053Z","epochMs":1797777768053,"shiftId":"drill-20261220-144245","type":"step.started","nodeId":"scan","nodeKind":"tool"}
+{"ts":"2026-12-20T14:42:48.082Z","epochMs":1797777768082,"shiftId":"drill-20261220-144245","type":"step.finished","nodeId":"scan","status":"succeeded"}
+{"ts":"2026-12-20T14:42:48.083Z","epochMs":1797777768083,"shiftId":"drill-20261220-144245","type":"checkpoint","phase":"after_superstep","superstep":1,"completed":["input","scan"],"next":["sonar"]}
+{"ts":"2026-12-20T14:42:48.084Z","epochMs":1797777768084,"shiftId":"drill-20261220-144245","type":"step.started","nodeId":"sonar","nodeKind":"tool"}
+{"ts":"2026-12-20T14:42:48.095Z","epochMs":1797777768095,"shiftId":"drill-20261220-144245","type":"step.finished","nodeId":"sonar","status":"succeeded"}
+{"ts":"2026-12-20T14:42:48.096Z","epochMs":1797777768096,"shiftId":"drill-20261220-144245","type":"checkpoint","phase":"after_superstep","superstep":2,"completed":["input","scan","sonar"],"next":["triage"]}
+{"ts":"2026-12-20T14:42:48.097Z","epochMs":1797777768097,"shiftId":"drill-20261220-144245","type":"step.started","nodeId":"triage","nodeKind":"agent"}
+{"ts":"2026-12-20T14:42:48.134Z","epochMs":1797777768134,"shiftId":"drill-20261220-144245","type":"step.finished","nodeId":"triage","status":"succeeded"}
+{"ts":"2026-12-20T14:42:48.135Z","epochMs":1797777768135,"shiftId":"drill-20261220-144245","type":"checkpoint","phase":"after_superstep","superstep":3,"completed":["input","scan","sonar","triage"],"next":["apply"]}
+{"ts":"2026-12-20T14:42:48.135Z","epochMs":1797777768135,"shiftId":"drill-20261220-144245","type":"step.started","nodeId":"apply","nodeKind":"tool"}
+{"ts":"2026-12-20T14:42:48.395Z","epochMs":1797777768395,"shiftId":"drill-20261220-144245","type":"drill.killed","pid":24,"signal":"SIGKILL","step":"apply","checkpoint":"after_superstep @ superstep 3 · done [input, scan, sonar, triage] · next [apply]","effectsBeforeKill":{"entries":7,"scans":1,"verifyRuns":0,"modelCalls":1,"modelCallsByAgent":{"triage":1},"appliedFixes":1,"appliedByItem":{"script-drift:README.md:demo":1},"skippedAlreadyFixed":0,"tirionRuns":0,"tirionSessions":[]}}
+{"ts":"2026-12-20T14:42:49.680Z","epochMs":1797777769680,"shiftId":"drill-20261220-144245","type":"pass.resumed","passId":"drill-20261220-144245","checkpoint":"after_superstep @ superstep 3 · done [input, scan, sonar, triage] · next [apply]","runId":"workflow_checkpoint_c28b784c-c868-4ec7-8b0f-757fda38a6ac"}
+{"ts":"2026-12-20T14:42:49.689Z","epochMs":1797777769689,"shiftId":"drill-20261220-144245","type":"workflow.started","runId":"workflow_run_ac55dac0-c87d-4080-aed3-13c0b2f87fa4"}
+{"ts":"2026-12-20T14:42:49.690Z","epochMs":1797777769690,"shiftId":"drill-20261220-144245","type":"step.started","nodeId":"apply","nodeKind":"tool"}
+{"ts":"2026-12-20T14:42:50.061Z","epochMs":1797777770061,"shiftId":"drill-20261220-144245","type":"step.finished","nodeId":"apply","status":"succeeded"}
+{"ts":"2026-12-20T14:42:50.065Z","epochMs":1797777770065,"shiftId":"drill-20261220-144245","type":"checkpoint","phase":"after_superstep","superstep":4,"completed":["input","scan","sonar","triage","apply"],"next":["verify"]}
+{"ts":"2026-12-20T14:42:50.066Z","epochMs":1797777770066,"shiftId":"drill-20261220-144245","type":"step.started","nodeId":"verify","nodeKind":"tool"}
+{"ts":"2026-12-20T14:42:50.505Z","epochMs":1797777770505,"shiftId":"drill-20261220-144245","type":"step.finished","nodeId":"verify","status":"succeeded"}
+{"ts":"2026-12-20T14:42:50.508Z","epochMs":1797777770508,"shiftId":"drill-20261220-144245","type":"checkpoint","phase":"after_superstep","superstep":5,"completed":["input","scan","sonar","triage","apply","verify"],"next":["chronicler"]}
+{"ts":"2026-12-20T14:42:50.509Z","epochMs":1797777770509,"shiftId":"drill-20261220-144245","type":"step.started","nodeId":"chronicler","nodeKind":"agent"}
+{"ts":"2026-12-20T14:42:50.544Z","epochMs":1797777770544,"shiftId":"drill-20261220-144245","type":"step.finished","nodeId":"chronicler","status":"succeeded"}
+{"ts":"2026-12-20T14:42:50.547Z","epochMs":1797777770547,"shiftId":"drill-20261220-144245","type":"checkpoint","phase":"after_superstep","superstep":6,"completed":["input","scan","sonar","triage","apply","verify","chronicler"],"next":["publish"]}
+{"ts":"2026-12-20T14:42:50.547Z","epochMs":1797777770547,"shiftId":"drill-20261220-144245","type":"step.started","nodeId":"publish","nodeKind":"tool"}
+{"ts":"2026-12-20T14:42:50.553Z","epochMs":1797777770553,"shiftId":"drill-20261220-144245","type":"step.finished","nodeId":"publish","status":"succeeded"}
+{"ts":"2026-12-20T14:42:50.555Z","epochMs":1797777770555,"shiftId":"drill-20261220-144245","type":"checkpoint","phase":"after_superstep","superstep":7,"completed":["input","scan","sonar","triage","apply","verify","chronicler","publish"],"next":["final"]}
+{"ts":"2026-12-20T14:42:50.555Z","epochMs":1797777770555,"shiftId":"drill-20261220-144245","type":"step.started","nodeId":"final","nodeKind":"output"}
+{"ts":"2026-12-20T14:42:50.556Z","epochMs":1797777770556,"shiftId":"drill-20261220-144245","type":"step.finished","nodeId":"final","status":"succeeded"}
+{"ts":"2026-12-20T14:42:50.558Z","epochMs":1797777770558,"shiftId":"drill-20261220-144245","type":"checkpoint","phase":"after_superstep","superstep":8,"completed":["input","scan","sonar","triage","apply","verify","chronicler","publish","final"],"next":[]}
+{"ts":"2026-12-20T14:42:50.560Z","epochMs":1797777770560,"shiftId":"drill-20261220-144245","type":"checkpoint","phase":"finished","superstep":8,"completed":["input","scan","sonar","triage","apply","verify","chronicler","publish","final"],"next":[]}
+{"ts":"2026-12-20T14:42:50.560Z","epochMs":1797777770560,"shiftId":"drill-20261220-144245","type":"workflow.finished","runId":"workflow_run_ac55dac0-c87d-4080-aed3-13c0b2f87fa4"}
+{"ts":"2026-12-20T14:42:50.562Z","epochMs":1797777770562,"shiftId":"drill-20261220-144245","type":"pass.recovered","passId":"drill-20261220-144245","reused":["input","scan","sonar","triage"],"ranAfterResume":["apply","verify","chronicler","publish","final"]}
+{"ts":"2026-12-20T14:42:50.562Z","epochMs":1797777770562,"shiftId":"drill-20261220-144245","type":"pass.completed","passId":"drill-20261220-144245","applied":2,"gate":"passed_tests_only","durationMs":2517}

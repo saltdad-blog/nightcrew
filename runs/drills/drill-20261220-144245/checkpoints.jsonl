@@ -1,0 +1,10 @@
+{"ts":1797777768053,"workflowRunId":"workflow_run_b5e4b9fd-e549-4e53-8cc1-1e1bad51c770","phase":"after_superstep","superstep":0,"completed":["input"],"next":["scan"]}
+{"ts":1797777768083,"workflowRunId":"workflow_run_b5e4b9fd-e549-4e53-8cc1-1e1bad51c770","phase":"after_superstep","superstep":1,"completed":["input","scan"],"next":["sonar"]}
+{"ts":1797777768096,"workflowRunId":"workflow_run_b5e4b9fd-e549-4e53-8cc1-1e1bad51c770","phase":"after_superstep","superstep":2,"completed":["input","scan","sonar"],"next":["triage"]}
+{"ts":1797777768135,"workflowRunId":"workflow_run_b5e4b9fd-e549-4e53-8cc1-1e1bad51c770","phase":"after_superstep","superstep":3,"completed":["input","scan","sonar","triage"],"next":["apply"]}
+{"ts":1797777770063,"workflowRunId":"workflow_run_ac55dac0-c87d-4080-aed3-13c0b2f87fa4","phase":"after_superstep","superstep":4,"completed":["input","scan","sonar","triage","apply"],"next":["verify"]}
+{"ts":1797777770508,"workflowRunId":"workflow_run_ac55dac0-c87d-4080-aed3-13c0b2f87fa4","phase":"after_superstep","superstep":5,"completed":["input","scan","sonar","triage","apply","verify"],"next":["chronicler"]}
+{"ts":1797777770546,"workflowRunId":"workflow_run_ac55dac0-c87d-4080-aed3-13c0b2f87fa4","phase":"after_superstep","superstep":6,"completed":["input","scan","sonar","triage","apply","verify","chronicler"],"next":["publish"]}
+{"ts":1797777770555,"workflowRunId":"workflow_run_ac55dac0-c87d-4080-aed3-13c0b2f87fa4","phase":"after_superstep","superstep":7,"completed":["input","scan","sonar","triage","apply","verify","chronicler","publish"],"next":["final"]}
+{"ts":1797777770558,"workflowRunId":"workflow_run_ac55dac0-c87d-4080-aed3-13c0b2f87fa4","phase":"after_superstep","superstep":8,"completed":["input","scan","sonar","triage","apply","verify","chronicler","publish","final"],"next":[]}
+{"ts":1797777770560,"workflowRunId":"workflow_run_ac55dac0-c87d-4080-aed3-13c0b2f87fa4","phase":"finished","superstep":8,"completed":["input","scan","sonar","triage","apply","verify","chronicler","publish","final"],"next":[]}

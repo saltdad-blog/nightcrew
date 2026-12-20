@@ -1,0 +1,37 @@
+[2026-12-20 14:42:48 UTC] pass drill-20261220-144245 started · mode=single · model=scripted (offline scripted) · max fixes 2 · repo examples/rotting-service
+[2026-12-20 14:42:48 UTC] omega run started (workflow_run_b5e4b9fd-e549-4e53-8cc1-1e1bad51c770)
+[2026-12-20 14:42:48 UTC] step input started
+[2026-12-20 14:42:48 UTC] step input finished
+[2026-12-20 14:42:48 UTC] checkpoint · after_superstep @ superstep 0 · done [input] · next [scan]
+[2026-12-20 14:42:48 UTC] step scan started
+[2026-12-20 14:42:48 UTC] step scan finished
+[2026-12-20 14:42:48 UTC] checkpoint · after_superstep @ superstep 1 · done [input, scan] · next [sonar]
+[2026-12-20 14:42:48 UTC] step sonar started
+[2026-12-20 14:42:48 UTC] step sonar finished
+[2026-12-20 14:42:48 UTC] checkpoint · after_superstep @ superstep 2 · done [input, scan, sonar] · next [triage]
+[2026-12-20 14:42:48 UTC] step triage started
+[2026-12-20 14:42:48 UTC] step triage finished
+[2026-12-20 14:42:48 UTC] checkpoint · after_superstep @ superstep 3 · done [input, scan, sonar, triage] · next [apply]
+[2026-12-20 14:42:48 UTC] step apply started
+[2026-12-20 14:42:48 UTC] DRIVER: pid 24 killed with SIGKILL during step 'apply' · last saved checkpoint: after_superstep @ superstep 3 · done [input, scan, sonar, triage] · next [apply]
+[2026-12-20 14:42:49 UTC] pass drill-20261220-144245 RESUMED from checkpoint: after_superstep @ superstep 3 · done [input, scan, sonar, triage] · next [apply]
+[2026-12-20 14:42:49 UTC] omega run started (workflow_run_ac55dac0-c87d-4080-aed3-13c0b2f87fa4)
+[2026-12-20 14:42:49 UTC] step apply started
+[2026-12-20 14:42:50 UTC] step apply finished
+[2026-12-20 14:42:50 UTC] checkpoint · after_superstep @ superstep 4 · done [input, scan, sonar, triage, apply] · next [verify]
+[2026-12-20 14:42:50 UTC] step verify started
+[2026-12-20 14:42:50 UTC] step verify finished
+[2026-12-20 14:42:50 UTC] checkpoint · after_superstep @ superstep 5 · done [input, scan, sonar, triage, apply, verify] · next [chronicler]
+[2026-12-20 14:42:50 UTC] step chronicler started
+[2026-12-20 14:42:50 UTC] step chronicler finished
+[2026-12-20 14:42:50 UTC] checkpoint · after_superstep @ superstep 6 · done [input, scan, sonar, triage, apply, verify, chronicler] · next [publish]
+[2026-12-20 14:42:50 UTC] step publish started
+[2026-12-20 14:42:50 UTC] step publish finished
+[2026-12-20 14:42:50 UTC] checkpoint · after_superstep @ superstep 7 · done [input, scan, sonar, triage, apply, verify, chronicler, publish] · next [final]
+[2026-12-20 14:42:50 UTC] step final started
+[2026-12-20 14:42:50 UTC] step final finished
+[2026-12-20 14:42:50 UTC] checkpoint · after_superstep @ superstep 8 · done [input, scan, sonar, triage, apply, verify, chronicler, publish, final] · next []
+[2026-12-20 14:42:50 UTC] checkpoint · finished @ superstep 8 · done [input, scan, sonar, triage, apply, verify, chronicler, publish, final] · next []
+[2026-12-20 14:42:50 UTC] omega run finished (workflow_run_ac55dac0-c87d-4080-aed3-13c0b2f87fa4)
+[2026-12-20 14:42:50 UTC] pass drill-20261220-144245 recovered · reused [input, scan, sonar, triage] · ran after resume [apply, verify, chronicler, publish, final]
+[2026-12-20 14:42:50 UTC] pass drill-20261220-144245 succeeded · 2 fixed (1 kept from before the crash), 2 deferred, 4 need a human · tests PASS · gate passed_tests_only

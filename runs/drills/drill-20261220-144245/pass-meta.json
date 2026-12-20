@@ -1,0 +1,22 @@
+{
+  "passId": "drill-20261220-144245",
+  "shiftId": null,
+  "passNumber": 1,
+  "mode": "single",
+  "repoPath": "examples/rotting-service",
+  "repoSource": "examples/rotting-service",
+  "workRepo": ".nightcrew/drills/passes/drill-20261220-144245/repo",
+  "passDir": "runs/drills/drill-20261220-144245",
+  "memoryFile": ".nightcrew/drills/passes/drill-20261220-144245/memory.json",
+  "runsDir": "runs/drills",
+  "workRoot": ".nightcrew/drills",
+  "model": "scripted",
+  "maxFixes": 2,
+  "tirionBin": null,
+  "tirionTimeoutMs": 240000,
+  "testTimeoutMs": 180000,
+  "requireSonar": false,
+  "sonarBranch": "main",
+  "drillHoldMs": 30000,
+  "startedAt": 1797777768034
+}

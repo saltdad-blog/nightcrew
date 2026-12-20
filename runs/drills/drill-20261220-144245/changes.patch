@@ -1,0 +1,21 @@
+diff --git a/README.md b/README.md
+index ddc18c7..d8c5d54 100644
+--- a/README.md
++++ b/README.md
+@@ -7,7 +7,7 @@ documentation drift can happen to it the way it happens to real repositories.
+ 
+ ```bash
+ npm install
+-npm run demo
++npm run demo:local
+ ```
+ 
+ Then open <http://localhost:3000/healthz> and you should see `{"ok":true}`.
+@@ -26,7 +26,7 @@ Runtime behaviour is described in the
+ 
+ ## Releases
+ 
+-The changelog lives in [CHANGELOG.md](CHANGELOG.md#v120).
++The changelog lives in [CHANGELOG.md](CHANGELOG.md#120).
+ 
+ ## Tests

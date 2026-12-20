@@ -1,0 +1,36 @@
+{
+  "name": "nightcrew",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "An overnight crew of Omega agents that fixes repo rot (README drift, broken links, flag drift, lock drift), gates every change on tests and SonarQube, and resumes from its last checkpoint after kill -9.",
+  "license": "MIT",
+  "engines": {
+    "node": ">=22.18.0"
+  },
+  "bin": {
+    "nightcrew": "src/bin.js"
+  },
+  "scripts": {
+    "start": "node src/bin.js",
+    "nightcrew": "node src/bin.js",
+    "demo": "node src/bin.js demo crash",
+    "demo:crash": "node src/bin.js demo crash",
+    "3am": "node src/bin.js demo crash",
+    "scan:example": "node src/bin.js scan --repo examples/rotting-service",
+    "doctor": "node src/bin.js doctor",
+    "test": "node --test \"test/**/*.test.js\"",
+    "test:coverage": "node -e \"require('node:fs').mkdirSync('coverage',{recursive:true})\" && node --test --experimental-test-coverage --test-reporter=spec --test-reporter-destination=stdout --test-reporter=lcov --test-reporter-destination=coverage/lcov.info \"test/**/*.test.js\"",
+    "lint": "eslint ."
+  },
+  "dependencies": {
+    "@future-agi/omega-core": "1.8.3",
+    "@future-agi/omega-memory": "1.8.3",
+    "@future-agi/omega-sdk": "1.8.3"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.39.1",
+    "eslint": "^9.39.1",
+    "eslint-plugin-sonarjs": "^4.2.3"
+  }
+}

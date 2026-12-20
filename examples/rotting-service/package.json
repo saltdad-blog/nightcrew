@@ -1,0 +1,15 @@
+{
+  "name": "rotting-service",
+  "version": "1.2.0",
+  "private": true,
+  "type": "module",
+  "description": "A tiny service with documentation that has drifted from its code. Demo target for Nightcrew.",
+  "scripts": {
+    "start": "node src/server.js",
+    "demo:local": "node src/server.js",
+    "test": "node --test \"test/**/*.test.js\""
+  },
+  "dependencies": {
+    "tiny-log": "^1.2.0"
+  }
+}

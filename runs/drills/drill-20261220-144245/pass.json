@@ -1,0 +1,454 @@
+{
+  "passId": "drill-20261220-144245",
+  "shiftId": null,
+  "passNumber": 1,
+  "mode": "single",
+  "repo": "examples/rotting-service",
+  "model": {
+    "spec": "scripted",
+    "live": false
+  },
+  "startedAt": 1797777768034,
+  "finishedAt": 1797777770551,
+  "durationMs": 2517,
+  "scan": {
+    "count": 8,
+    "stats": {
+      "byKind": {
+        "script-drift": 1,
+        "broken-anchor": 2,
+        "missing-image": 1,
+        "broken-link": 1,
+        "doc-flag-drift": 1,
+        "lock-drift": 1,
+        "todo": 1
+      },
+      "bySeverity": {
+        "high": 1,
+        "medium": 6,
+        "low": 1
+      },
+      "byAction": {
+        "apply": 3,
+        "tirion": 1,
+        "needs_human": 4
+      }
+    },
+    "scannerErrors": [],
+    "findings": [
+      {
+        "id": "script-drift:README.md:demo",
+        "kind": "script-drift",
+        "severity": "high",
+        "file": "README.md",
+        "line": 10,
+        "column": 1,
+        "title": "README runs `npm run demo`, which package.json does not define",
+        "evidence": "README.md:10: \"npm run demo\" — package.json scripts: start, demo:local, test",
+        "suggestion": "Point the README at the existing `demo:local` script.",
+        "suggestedAction": "apply",
+        "fix": {
+          "type": "replace-text",
+          "file": "README.md",
+          "line": 10,
+          "column": 1,
+          "from": "npm run demo",
+          "to": "npm run demo:local"
+        }
+      },
+      {
+        "id": "broken-anchor:README.md:CHANGELOG.md#v120",
+        "kind": "broken-anchor",
+        "severity": "medium",
+        "file": "README.md",
+        "line": 29,
+        "column": 51,
+        "title": "Anchor `#v120` does not exist in CHANGELOG.md",
+        "evidence": "README.md:29: [CHANGELOG.md](CHANGELOG.md#v120) — CHANGELOG.md has no heading with that anchor",
+        "suggestion": "The closest heading anchor is `#120`.",
+        "suggestedAction": "apply",
+        "fix": {
+          "type": "replace-text",
+          "file": "README.md",
+          "line": 29,
+          "column": 51,
+          "from": "#v120",
+          "to": "#120"
+        }
+      },
+      {
+        "id": "broken-anchor:README.md:docs/ops.md#configuraton",
+        "kind": "broken-anchor",
+        "severity": "medium",
+        "file": "README.md",
+        "line": 22,
+        "column": 31,
+        "title": "Anchor `#configuraton` does not exist in docs/ops.md",
+        "evidence": "README.md:22: [operations guide](docs/ops.md#configuraton) — docs/ops.md has no heading with that anchor",
+        "suggestion": "The closest heading anchor is `#configuration`.",
+        "suggestedAction": "apply",
+        "fix": {
+          "type": "replace-text",
+          "file": "README.md",
+          "line": 22,
+          "column": 31,
+          "from": "#configuraton",
+          "to": "#configuration"
+        }
+      },
+      {
+        "id": "broken-link:README.md:docs/architecture.png",
+        "kind": "missing-image",
+        "severity": "medium",
+        "file": "README.md",
+        "line": 25,
+        "column": 1,
+        "title": "Missing image `docs/architecture.png`",
+        "evidence": "README.md:25: [Service diagram](docs/architecture.png) points at docs/architecture.png, which does not exist",
+        "suggestion": "Restore the image or remove the embed.",
+        "suggestedAction": "needs_human",
+        "fix": null
+      },
+      {
+        "id": "broken-link:README.md:docs/deploy.md",
+        "kind": "broken-link",
+        "severity": "medium",
+        "file": "README.md",
+        "line": 23,
+        "column": 1,
+        "title": "Broken link to `docs/deploy.md`",
+        "evidence": "README.md:23: [deployment notes](docs/deploy.md) points at docs/deploy.md, which does not exist",
+        "suggestion": "Create the page, fix the path, or remove the link.",
+        "suggestedAction": "needs_human",
+        "fix": null
+      },
+      {
+        "id": "doc-flag-drift:src/server.js:--port",
+        "kind": "doc-flag-drift",
+        "severity": "medium",
+        "file": "README.md",
+        "line": 18,
+        "column": 20,
+        "title": "README documents `--port` for src/server.js, but the code never reads it",
+        "evidence": "README.md:18: `node src/server.js --port 8080` — src/server.js contains no \"--port\" handler",
+        "suggestion": "Implement `--port` in src/server.js (or correct the README command).",
+        "suggestedAction": "tirion",
+        "fix": null,
+        "tirionPrompt": "Fix a documentation/code drift in this repository.\nREADME.md line 18 tells users to run: node src/server.js --port 8080\nBut src/server.js never reads the --port flag.\nImplement the --port option in src/server.js with the smallest change: keep the existing environment-variable fallback, validate the value, and export whatever helper makes it testable.\nAdd or update a test under test/ that covers the new option, then run the test suite and make sure it passes.\nOnly touch src/server.js and files under test/. Do not edit README.md or package.json."
+      },
+      {
+        "id": "lock-drift:tiny-log",
+        "kind": "lock-drift",
+        "severity": "medium",
+        "file": "package-lock.json",
+        "line": 1,
+        "column": 1,
+        "title": "`tiny-log` is declared in package.json but missing from package-lock.json",
+        "evidence": "package.json declares tiny-log@^1.2.0; packages[\"\"].dependencies in package-lock.json has no entry for it",
+        "suggestion": "Run `npm install` and commit the updated package-lock.json, or remove the unused dependency.",
+        "suggestedAction": "needs_human",
+        "fix": null
+      },
+      {
+        "id": "todo:src/server.js:5",
+        "kind": "todo",
+        "severity": "low",
+        "file": "src/server.js",
+        "line": 5,
+        "column": 4,
+        "title": "TODO in src/server.js:5 — (auth): add rate limiting to /login before the public launch.",
+        "evidence": "src/server.js:5: // TODO(auth): add rate limiting to /login before the public launch.",
+        "suggestion": "Turn it into an issue (or delete it) when someone has time.",
+        "suggestedAction": "needs_human",
+        "fix": null
+      }
+    ]
+  },
+  "sonar": {
+    "checked": false,
+    "gate": null,
+    "issues": null,
+    "reason": "SONAR_TOKEN / SONAR_PROJECT_KEY not set",
+    "issuesError": null
+  },
+  "apply": {
+    "plan": {
+      "summary": "Deterministic plan: 3 apply, 4 needs_human, 1 tirion.",
+      "fallbackUsed": false,
+      "invalidItems": 0,
+      "items": [
+        {
+          "id": "script-drift:README.md:demo",
+          "decision": "apply",
+          "priority": 1,
+          "reason": "Safe text fix with a deterministic recipe."
+        },
+        {
+          "id": "broken-anchor:README.md:CHANGELOG.md#v120",
+          "decision": "apply",
+          "priority": 2,
+          "reason": "Safe text fix with a deterministic recipe."
+        },
+        {
+          "id": "broken-anchor:README.md:docs/ops.md#configuraton",
+          "decision": "apply",
+          "priority": 2,
+          "reason": "Safe text fix with a deterministic recipe."
+        },
+        {
+          "id": "broken-link:README.md:docs/architecture.png",
+          "decision": "needs_human",
+          "priority": 2,
+          "reason": "Not safe to automate; a human should decide."
+        },
+        {
+          "id": "broken-link:README.md:docs/deploy.md",
+          "decision": "needs_human",
+          "priority": 2,
+          "reason": "Not safe to automate; a human should decide."
+        },
+        {
+          "id": "doc-flag-drift:src/server.js:--port",
+          "decision": "tirion",
+          "priority": 2,
+          "reason": "Code change; hand this to Tirion and re-run the gates."
+        },
+        {
+          "id": "lock-drift:tiny-log",
+          "decision": "needs_human",
+          "priority": 2,
+          "reason": "Not safe to automate; a human should decide."
+        },
+        {
+          "id": "todo:src/server.js:5",
+          "decision": "needs_human",
+          "priority": 3,
+          "reason": "Not safe to automate; a human should decide."
+        }
+      ]
+    },
+    "processed": [
+      {
+        "id": "script-drift:README.md:demo",
+        "action": "apply",
+        "status": "already-fixed",
+        "title": "README runs `npm run demo`, which package.json does not define",
+        "file": "README.md",
+        "line": 10
+      },
+      {
+        "id": "broken-anchor:README.md:CHANGELOG.md#v120",
+        "action": "apply",
+        "status": "applied",
+        "title": "Anchor `#v120` does not exist in CHANGELOG.md",
+        "file": "README.md",
+        "line": 29
+      }
+    ],
+    "appliedCount": 1,
+    "appliedTotal": 2,
+    "alreadyFixedCount": 1,
+    "deferred": [
+      {
+        "id": "broken-anchor:README.md:docs/ops.md#configuraton",
+        "decision": "apply",
+        "title": "Anchor `#configuraton` does not exist in docs/ops.md"
+      },
+      {
+        "id": "doc-flag-drift:src/server.js:--port",
+        "decision": "tirion",
+        "title": "README documents `--port` for src/server.js, but the code never reads it"
+      }
+    ],
+    "knownSkipped": [],
+    "needsHuman": [
+      {
+        "id": "broken-link:README.md:docs/architecture.png",
+        "title": "Missing image `docs/architecture.png`",
+        "file": "README.md",
+        "line": 25,
+        "severity": "medium",
+        "reason": "Not safe to automate; a human should decide."
+      },
+      {
+        "id": "broken-link:README.md:docs/deploy.md",
+        "title": "Broken link to `docs/deploy.md`",
+        "file": "README.md",
+        "line": 23,
+        "severity": "medium",
+        "reason": "Not safe to automate; a human should decide."
+      },
+      {
+        "id": "lock-drift:tiny-log",
+        "title": "`tiny-log` is declared in package.json but missing from package-lock.json",
+        "file": "package-lock.json",
+        "line": 1,
+        "severity": "medium",
+        "reason": "Not safe to automate; a human should decide."
+      },
+      {
+        "id": "todo:src/server.js:5",
+        "title": "TODO in src/server.js:5 — (auth): add rate limiting to /login before the public launch.",
+        "file": "src/server.js",
+        "line": 5,
+        "severity": "low",
+        "reason": "Not safe to automate; a human should decide."
+      }
+    ],
+    "tirion": {
+      "attempted": false,
+      "status": "not_attempted",
+      "itemId": null,
+      "sessionId": null,
+      "outcome": null,
+      "durationMs": 0
+    },
+    "summaryText": "2 fixed (1 kept from before the crash), 2 deferred, 4 need a human",
+    "appliedByItem": {
+      "script-drift:README.md:demo": 1,
+      "broken-anchor:README.md:CHANGELOG.md#v120": 1
+    }
+  },
+  "verify": {
+    "tests": {
+      "ran": true,
+      "timedOut": false,
+      "passed": 3,
+      "failed": 0,
+      "outputTail": "  duration_ms: 2.538434\n  type: 'test'\n  ...\n# Subtest: readConfig reads PORT\nok 2 - readConfig reads PORT\n  ---\n  duration_ms: 0.12864\n  type: 'test'\n  ...\n# Subtest: healthz answers ok\nok 3 - healthz answers ok\n  ---\n  duration_ms: 39.329368\n  type: 'test'\n  ...\n1..3\n# tests 3\n# suites 0\n# pass 3\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 126.841579\n",
+      "durationMs": 386,
+      "ok": true,
+      "exitCode": 0,
+      "signal": null
+    },
+    "sonar": {
+      "checked": false,
+      "gate": null,
+      "issues": null,
+      "reason": "SONAR_TOKEN / SONAR_PROJECT_KEY not set",
+      "issuesError": null
+    },
+    "gate": {
+      "status": "passed_tests_only",
+      "reason": "tests passed; SonarQube gate not verified",
+      "testsOk": true,
+      "sonarState": "not_verified",
+      "appliedCount": 2,
+      "requireSonar": false,
+      "level": "tests_only",
+      "promoted": true
+    },
+    "changeSet": {
+      "changed": true,
+      "branch": "nightcrew/drill-20261220-144245",
+      "commit": "bd1cc45",
+      "files": [
+        "README.md"
+      ],
+      "patchFile": "/workspace/work/competitions/night_shift/runs/drills/drill-20261220-144245/changes.patch"
+    }
+  },
+  "report": {
+    "text": "Reviewed 8 findings; fixed 2 with safe recipes (Tirion: not attempted). 4 item(s) need a human. Tests pass (3 passed, 0 failed). SonarQube quality gate: not checked (SONAR_TOKEN / SONAR_PROJECT_KEY not set)."
+  },
+  "recovery": {
+    "resumed": true,
+    "checkpoint": {
+      "phase": "after_superstep",
+      "superstep": 3,
+      "completedNodeIds": [
+        "input",
+        "scan",
+        "sonar",
+        "triage"
+      ],
+      "nextNodeIds": [
+        "apply"
+      ]
+    },
+    "completedBeforeResume": [
+      "input",
+      "scan",
+      "sonar",
+      "triage"
+    ],
+    "nextBeforeResume": [
+      "apply"
+    ],
+    "lastCheckpointAt": 1797777768135,
+    "resumedAt": 1797777769680,
+    "resumedRunId": "workflow_run_ac55dac0-c87d-4080-aed3-13c0b2f87fa4",
+    "resumedRuns": 2,
+    "ranAfterResume": [
+      "apply",
+      "verify",
+      "chronicler",
+      "publish",
+      "final"
+    ],
+    "reusedSteps": [
+      "input",
+      "scan",
+      "sonar",
+      "triage"
+    ],
+    "resumedCheckpointCount": 6,
+    "proof": {
+      "entries": 18,
+      "scans": 1,
+      "verifyRuns": 1,
+      "modelCalls": 2,
+      "modelCallsByAgent": {
+        "triage": 1,
+        "chronicler": 1
+      },
+      "appliedFixes": 2,
+      "appliedByItem": {
+        "script-drift:README.md:demo": 1,
+        "broken-anchor:README.md:CHANGELOG.md#v120": 1
+      },
+      "skippedAlreadyFixed": 1,
+      "tirionRuns": 0,
+      "tirionSessions": []
+    },
+    "killedAt": 1797777768373,
+    "killedSignal": "SIGKILL",
+    "killedPid": 24,
+    "killedStep": "apply",
+    "effectsBeforeKill": {
+      "entries": 7,
+      "scans": 1,
+      "verifyRuns": 0,
+      "modelCalls": 1,
+      "modelCallsByAgent": {
+        "triage": 1
+      },
+      "appliedFixes": 1,
+      "appliedByItem": {
+        "script-drift:README.md:demo": 1
+      },
+      "skippedAlreadyFixed": 0,
+      "tirionRuns": 0,
+      "tirionSessions": []
+    },
+    "resumedPid": 40
+  },
+  "ledger": {
+    "entries": 18,
+    "scans": 1,
+    "verifyRuns": 1,
+    "modelCalls": 2,
+    "modelCallsByAgent": {
+      "triage": 1,
+      "chronicler": 1
+    },
+    "appliedFixes": 2,
+    "appliedByItem": {
+      "script-drift:README.md:demo": 1,
+      "broken-anchor:README.md:CHANGELOG.md#v120": 1
+    },
+    "skippedAlreadyFixed": 1,
+    "tirionRuns": 0,
+    "tirionSessions": []
+  }
+}

@@ -1,0 +1,18 @@
+{"ts":"2026-12-20T14:42:48.063Z","epochMs":1797777768063,"passId":"drill-20261220-144245","shiftId":null,"type":"tool.scan"}
+{"ts":"2026-12-20T14:42:48.087Z","epochMs":1797777768087,"passId":"drill-20261220-144245","shiftId":null,"type":"tool.sonar"}
+{"ts":"2026-12-20T14:42:48.087Z","epochMs":1797777768087,"passId":"drill-20261220-144245","shiftId":null,"type":"tool.sonar.result","checked":false,"gate":null,"issues":null,"reason":"SONAR_TOKEN / SONAR_PROJECT_KEY not set"}
+{"ts":"2026-12-20T14:42:48.130Z","epochMs":1797777768130,"passId":"drill-20261220-144245","shiftId":null,"type":"model.call","agent":"triage","backend":"scripted"}
+{"ts":"2026-12-20T14:42:48.139Z","epochMs":1797777768139,"passId":"drill-20261220-144245","shiftId":null,"type":"tool.apply.start","findings":8}
+{"ts":"2026-12-20T14:42:48.141Z","epochMs":1797777768141,"passId":"drill-20261220-144245","shiftId":null,"type":"fix.applied","itemId":"script-drift:README.md:demo","by":"recipe","file":"README.md","line":10,"at":1797777768141}
+{"ts":"2026-12-20T14:42:48.354Z","epochMs":1797777768354,"passId":"drill-20261220-144245","shiftId":null,"type":"drill.hold","itemId":"script-drift:README.md:demo","ms":30000}
+{"ts":"2026-12-20T14:42:49.699Z","epochMs":1797777769699,"passId":"drill-20261220-144245","shiftId":null,"type":"tool.apply.start","findings":8}
+{"ts":"2026-12-20T14:42:49.705Z","epochMs":1797777769705,"passId":"drill-20261220-144245","shiftId":null,"type":"fix.skipped","itemId":"script-drift:README.md:demo","reason":"already-fixed"}
+{"ts":"2026-12-20T14:42:49.707Z","epochMs":1797777769707,"passId":"drill-20261220-144245","shiftId":null,"type":"fix.applied","itemId":"broken-anchor:README.md:CHANGELOG.md#v120","by":"recipe","file":"README.md","line":29,"at":1797777769707}
+{"ts":"2026-12-20T14:42:50.060Z","epochMs":1797777770060,"passId":"drill-20261220-144245","shiftId":null,"type":"tool.apply.end","applied":1,"appliedTotal":2,"alreadyFixed":1,"deferred":2,"needsHuman":4}
+{"ts":"2026-12-20T14:42:50.071Z","epochMs":1797777770071,"passId":"drill-20261220-144245","shiftId":null,"type":"tool.verify.start","applied":2}
+{"ts":"2026-12-20T14:42:50.457Z","epochMs":1797777770457,"passId":"drill-20261220-144245","shiftId":null,"type":"tool.verify.tests","ran":true,"ok":true,"passed":3,"failed":0,"timedOut":false}
+{"ts":"2026-12-20T14:42:50.458Z","epochMs":1797777770458,"passId":"drill-20261220-144245","shiftId":null,"type":"tool.verify.gate","status":"passed_tests_only","promoted":true,"level":"tests_only"}
+{"ts":"2026-12-20T14:42:50.502Z","epochMs":1797777770502,"passId":"drill-20261220-144245","shiftId":null,"type":"changeset.saved","changed":true,"branch":"nightcrew/drill-20261220-144245","commit":"bd1cc45","files":["README.md"]}
+{"ts":"2026-12-20T14:42:50.502Z","epochMs":1797777770502,"passId":"drill-20261220-144245","shiftId":null,"type":"tool.verify.end","gate":"passed_tests_only","testsOk":true,"changeSet":true}
+{"ts":"2026-12-20T14:42:50.540Z","epochMs":1797777770540,"passId":"drill-20261220-144245","shiftId":null,"type":"model.call","agent":"chronicler","backend":"scripted"}
+{"ts":"2026-12-20T14:42:50.551Z","epochMs":1797777770551,"passId":"drill-20261220-144245","shiftId":null,"type":"report.published","passFile":"pass.json","noteFile":"note.md","finishedAt":1797777770551}
