@@ -156,7 +156,7 @@ The report opens with a TL;DR and one **Do this first** line. For the sample thr
  examples/rotting-service/   the target repo used in the demo (8 planted findings, 3 green tests)
  tirion/               build prompts, headless prompts, session log template
  docs/                 architecture, recovery, demo script, 6-hour runbook, award critique, AI tools, feedback
- scripts/              run-6h.sh, verify-log.mjs
+ scripts/              run-6h.sh, run-6h.ps1 (Windows), verify-log.mjs
 ```
 
 **Omega** gives the workflow engine, per-superstep checkpoints, the file task journal, the agent abstractions, the model router and the memory store. Each superstep is written to disk before the next one starts; the runner receives `{ input }` and, on resume, `{ checkpoint }`. The tools are plain objects; every side effect is also appended to `effects.jsonl` with a timestamp and pass id.
@@ -195,6 +195,12 @@ ollama pull qwen2.5:3b
 # one command, 6 hours, a pass every 30 min, heartbeat every 60 s
 # (needs .env with SONAR_TOKEN / SONAR_PROJECT_KEY / SONAR_ORGANIZATION — see .env.example)
 scripts/run-6h.sh night-shift-20261221 ollama:qwen2.5:3b
+```
+
+Windows (PowerShell) — the same wrapper with the same arguments:
+
+```powershell
+powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\run-6h.ps1 night-shift-20261221 ollama:qwen2.5:3b
 ```
 
 or the same thing explicitly:

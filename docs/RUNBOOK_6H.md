@@ -59,6 +59,14 @@ scripts/run-6h.sh night-shift-20261221 ollama:qwen2.5:3b
 nohup scripts/run-6h.sh night-shift-20261221 ollama:qwen2.5:3b > runs/night-shift-20261221.console.log 2>&1 &
 ```
 
+**Windows (PowerShell)** — the same wrapper, same arguments, run from the repo root:
+
+```powershell
+powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\run-6h.ps1 night-shift-20261221 ollama:qwen2.5:3b
+```
+
+Keep the PowerShell window open for the whole run and leave the machine plugged in with sleep off. Closing the window or pressing Ctrl+C saves the checkpoint; run the same line again to resume. The morning steps (section 3) run in PowerShell as `node scripts/verify-log.mjs --id night-shift-20261221 --hours 6`, then the same `git add` / `commit` / `push`.
+
 The wrapper runs, with `--require-sonar` and a `.env` loaded via `--env-file`:
 
 ```bash
